@@ -1,0 +1,26 @@
+{
+  "name": "cordova-plugin-tracking",
+  "version": "1.0.0",
+  "description": "Plugin Cordova para rastreamento de localização em foreground service",
+  "cordova": {
+    "id": "cordova-plugin-tracking",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "tracking",
+    "location",
+    "foreground-service"
+  ],
+  "engines": [
+    {
+      "name": "cordova",
+      "version": ">=11.0.0"
+    }
+  ],
+  "author": "Endrew dos Santos Cardoso",
+  "license": "MIT"
+}

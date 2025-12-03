@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="cordova-plugin-tracking" version="1.0.0"
+        xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <name>Tracking</name>
+  <description>Foreground location tracking service</description>
+  <license>MIT</license>
+
+  <!-- JS do plugin -->
+  <js-module name="Tracking" src="www/tracking.js">
+    <clobbers target="Tracking" />
+  </js-module>
+
+  <platform name="android">
+
+    <!-- Mapeia o serviço JS -> classe nativa -->
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="Tracking">
+        <param name="android-package" value="tracking.Tracking" />
+      </feature>
+    </config-file>
+
+    <!-- PERMISSÕES sob <manifest> -->
+    <config-file target="AndroidManifest.xml" parent="/manifest">
+      <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+      <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+      <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+      <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+      <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+      <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    </config-file>
+
+    <!-- SERVICE sob <application> -->
+    <config-file target="AndroidManifest.xml" parent="/manifest/application">
+      <service
+        android:name="tracking.LocationService"
+        android:enabled="true"
+        android:exported="false"
+        android:stopWithTask="false"
+        android:foregroundServiceType="location" />
+    </config-file>
+
+    <!-- Dependência Play Services Location -->
+    <framework src="com.google.android.gms:play-services-location:21.3.0" />
+
+    <!-- Código nativo -->
+    <source-file src="src/android/Tracking.java"                target-dir="app/src/main/java/tracking" />
+    <source-file src="src/android/LocationService.java"         target-dir="app/src/main/java/tracking" />
+    <source-file src="src/android/data/DatabaseHelper.java"     target-dir="app/src/main/java/tracking/data" />
+    <source-file src="src/android/data/LocationUploader.java"   target-dir="app/src/main/java/tracking/data" />
+    <source-file src="src/android/data/LocationEntity.java"     target-dir="app/src/main/java/tracking/data" />
+    <source-file src="src/android/data/LocationRepository.java" target-dir="app/src/main/java/tracking/data" />
+    <source-file src="src/android/util/Preferences.java"        target-dir="app/src/main/java/tracking/util" />
+  </platform>
+</plugin>
